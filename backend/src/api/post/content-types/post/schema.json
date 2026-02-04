@@ -13,14 +13,21 @@
   "attributes": {
     "title": {
       "type": "string",
-      "required": true
-    },
-    "content": {
-      "type": "richtext"
+      "required": true,
+      "maxLength": 255
     },
     "slug": {
       "type": "uid",
-      "targetField": "title"
+      "targetField": "title",
+      "required": true
+    },
+    "excerpt": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "content": {
+      "type": "richtext",
+      "required": true
     },
     "cover": {
       "type": "media",
@@ -48,7 +55,39 @@
       "inversedBy": "posts"
     },
     "publishedDate": {
-      "type": "date"
+      "type": "datetime",
+      "required": false
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "readingTime": {
+      "type": "integer",
+      "min": 1
+    },
+    "views": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "seoMetaTitle": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "seoMetaDescription": {
+      "type": "text",
+      "maxLength": 160
+    },
+    "seoKeywords": {
+      "type": "string"
+    },
+    "seoOgImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

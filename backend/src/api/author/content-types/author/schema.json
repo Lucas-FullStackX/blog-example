@@ -13,10 +13,20 @@
   "attributes": {
     "name": {
       "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
       "required": true
     },
+    "email": {
+      "type": "email"
+    },
     "bio": {
-      "type": "text"
+      "type": "text",
+      "maxLength": 1000
     },
     "avatar": {
       "type": "media",
@@ -24,6 +34,18 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "website": {
+      "type": "string"
+    },
+    "twitter": {
+      "type": "string"
+    },
+    "linkedin": {
+      "type": "string"
+    },
+    "github": {
+      "type": "string"
     },
     "posts": {
       "type": "relation",
